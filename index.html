@@ -6,43 +6,87 @@
   <title>경산 대명교회 부서별 사업계획서 시스템</title>
   <style>
     :root {
-      --bg: #f4f6fb; --card: #fff; --text: #111827; --muted: #6b7280;
-      --line: #e5e7eb; --primary: #1d4ed8; --danger: #dc2626;
-      --ok-bg: #dcfce7; --ok-text: #166534; --err-bg: #fee2e2; --err-text: #991b1b;
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --danger: #dc2626;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Noto Sans KR", -apple-system, sans-serif; background: var(--bg); color: var(--text); }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
-    header, .panel, .dept-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
-    header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 18px 20px; margin-bottom: 18px; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 24px 16px 64px; }
+    header, .panel, .dept-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    header {
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+      padding: 18px 20px; margin-bottom: 18px;
+    }
     h1 { margin: 0 0 4px; font-size: 20px; }
     .sub, .meta { color: var(--muted); font-size: 13px; }
     .toolbar, .row-actions, .tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    button { border: 1px solid var(--line); background: var(--card); color: var(--text); padding: 8px 12px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    button {
+      border: 1px solid var(--line); background: var(--card); color: var(--text);
+      padding: 8px 12px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    button:hover { background: #f9fafb; }
     button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    button.primary:hover { background: var(--primary-hover); }
     button.danger { color: var(--danger); border-color: #fecaca; background: #fff5f5; }
     button.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .badge { padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #f3f4f6; }
+    .badge {
+      padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: #f3f4f6; color: #374151;
+    }
     .badge.ok { background: var(--ok-bg); color: var(--ok-text); }
     .badge.err { background: var(--err-bg); color: var(--err-text); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px;
+    }
     .dept-card { padding: 16px; }
     .dept-card h2 { margin: 0 0 6px; font-size: 17px; }
     .panel { padding: 20px; }
     table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
-    th, td { border: 1px solid var(--line); padding: 8px; font-size: 13px; }
+    th, td { border: 1px solid var(--line); padding: 8px; font-size: 13px; vertical-align: top; }
     th { background: #f9fafb; text-align: left; }
-    input, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; font-family: inherit; }
-    textarea { min-height: 120px; }
-    .save-bar { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+    input, textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+      font-size: 13px; font-family: inherit;
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    .save-bar {
+      display: flex; justify-content: flex-end; gap: 10px;
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);
+    }
+    .doc-box {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 24px; margin-bottom: 18px;
+    }
+    .doc-dept { page-break-after: always; margin-bottom: 32px; }
+    .doc-dept:last-child { page-break-after: auto; }
+    .doc-dept h2 { margin: 0 0 6px; border-bottom: 2px solid var(--text); padding-bottom: 6px; }
+    .doc-dept h3 { margin: 18px 0 8px; font-size: 15px; }
+    .doc-notes { white-space: pre-wrap; border: 1px solid var(--line); border-radius: 8px; padding: 12px; background: #fafafa; }
     .hidden { display: none; }
-    .print-only { display: none; }
     @media print {
       .no-print { display: none !important; }
-      .print-only { display: block; }
       body { background: #fff; }
-      header, .panel { border: none; }
-      .print-dept { page-break-after: always; margin-bottom: 24px; }
+      .wrap { max-width: 100%; padding: 0; }
+      .doc-box { border: none; padding: 0; }
     }
   </style>
 </head>
@@ -51,51 +95,58 @@
     <header class="no-print">
       <div>
         <h1>경산 대명교회 부서별 사업계획서</h1>
-        <div class="sub">공통 규격 문서화 · 세부 행사 담당자 기록 · Google Sheets 동기화</div>
+        <p class="sub">9개 부서 공통 규격 · 세부 행사 담당자 · JSON 백업/복원 · 부서별·전체 통합 문서화</p>
       </div>
       <div class="toolbar">
         <span id="statusBadge" class="badge">확인 중...</span>
         <button id="btnRefresh">새로고침</button>
-        <button id="btnPrintAll">전체 통합 문서/인쇄</button>
+        <button id="btnBackup">JSON 백업</button>
+        <button id="btnRestore">JSON 복원</button>
+        <input id="restoreFile" type="file" accept="application/json" class="hidden" />
+        <button id="btnOpenAllDoc" class="primary">전체 통합 문서화</button>
       </div>
     </header>
 
-    <section id="listView" class="grid no-print"></section>
+    <section id="listView" class="grid"></section>
 
-    <section id="editorView" class="panel hidden no-print">
+    <section id="editorView" class="panel hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
         <div>
-          <h2 id="editorTitle" style="margin:0;"></h2>
+          <h2 id="editorTitle" style="margin:0;">부서 사업계획서</h2>
           <div class="sub" id="editorMeta">미작성</div>
         </div>
-        <div class="row-actions">
-          <button id="btnPrintDept">이 부서 인쇄/PDF</button>
+        <div class="row-actions no-print">
+          <button id="btnOpenDeptDoc">이 부서 문서화/인쇄</button>
           <button id="btnBack">목록으로</button>
         </div>
       </div>
 
-      <div class="tabs" style="margin:14px 0 18px;">
+      <div class="tabs no-print" style="margin:14px 0 18px;">
         <button class="tab active" data-tab="members">1. 인원현황</button>
         <button class="tab" data-tab="schedule">2. 연간 일정표</button>
         <button class="tab" data-tab="events">3. 세부 행사</button>
-        <button class="tab" data-tab="extras">4. 부서 추가 항목</button>
+        <button class="tab" data-tab="extras">4. 추가 내용</button>
         <button class="tab" data-tab="notes">5. 비전/비고</button>
       </div>
 
       <div id="tab-members">
         <table>
-          <thead><tr><th style="width:60px;">번호</th><th>직책</th><th>이름</th><th>담당업무</th><th style="width:72px;">삭제</th></tr></thead>
+          <thead>
+            <tr><th style="width:60px;">번호</th><th>직책</th><th>이름</th><th>담당업무</th><th style="width:72px;">삭제</th></tr>
+          </thead>
           <tbody id="membersBody"></tbody>
         </table>
-        <button id="btnAddMember">+ 인원 추가</button>
+        <button id="btnAddMember" class="no-print">+ 인원 추가</button>
       </div>
 
       <div id="tab-schedule" class="hidden">
         <table>
-          <thead><tr><th style="width:90px;">월</th><th>행사명</th><th>비고</th><th style="width:72px;">삭제</th></tr></thead>
+          <thead>
+            <tr><th style="width:90px;">월</th><th>행사명</th><th>비고</th><th style="width:72px;">삭제</th></tr>
+          </thead>
           <tbody id="scheduleBody"></tbody>
         </table>
-        <button id="btnAddSchedule">+ 일정 추가</button>
+        <button id="btnAddSchedule" class="no-print">+ 일정 추가</button>
       </div>
 
       <div id="tab-events" class="hidden">
@@ -111,31 +162,43 @@
           </thead>
           <tbody id="eventsBody"></tbody>
         </table>
-        <button id="btnAddEvent">+ 행사 추가</button>
+        <button id="btnAddEvent" class="no-print">+ 행사 추가</button>
       </div>
 
       <div id="tab-extras" class="hidden">
         <table>
-          <thead><tr><th style="width:220px;">항목명</th><th>내용</th><th style="width:72px;">삭제</th></tr></thead>
+          <thead>
+            <tr><th style="width:220px;">항목명</th><th>내용</th><th style="width:72px;">삭제</th></tr>
+          </thead>
           <tbody id="extrasBody"></tbody>
         </table>
-        <button id="btnAddExtra">+ 추가 항목</button>
+        <button id="btnAddExtra" class="no-print">+ 추가 항목</button>
       </div>
 
       <div id="tab-notes" class="hidden">
-        <textarea id="notesInput" placeholder="공통 양식의 비전·요청사항·특이사항을 입력하세요."></textarea>
+        <textarea id="notesInput" placeholder="부서 비전, 요청사항, 특이사항을 입력하세요."></textarea>
       </div>
 
-      <div class="save-bar">
+      <div class="save-bar no-print">
         <button id="btnSave" class="primary">Google Sheets에 저장</button>
       </div>
     </section>
 
-    <section id="printContainer" class="print-only"></section>
+    <section id="docView" class="hidden">
+      <div class="doc-box no-print" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:14px 20px;">
+        <div id="docTitle" style="font-weight:700;">통합 문서 미리보기</div>
+        <div class="row-actions">
+          <button class="primary" onclick="window.print()">인쇄 / PDF 저장</button>
+          <button id="btnCloseDoc">목록으로</button>
+        </div>
+      </div>
+      <div id="docContent" class="doc-box"></div>
+    </section>
   </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwenGM4gh-oQrKloV2hYH5X3fp3BRh5g62NWYLByv8ldI03PFGoxDBFjw94-WDtxPod2g/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyq9d7kUtasg3TLFxGNDF-ryIv5pFcVFGfUn3yd59JqoLfVl4lvqxzOMqVfXC0RlEaZJA/exec';
+
     const DEPTS = [
       { id: 'evangelism', name: '전도국' },
       { id: 'settlement', name: '정착국' },
@@ -147,7 +210,8 @@
       { id: 'sunday_school', name: '주일학교' },
       { id: 'disability_ministry', name: '장애인사역국' }
     ];
-    const STORAGE_KEY = 'daemyung_plans_unified_v1';
+
+    const STORAGE_KEY = 'daemyung_plans_restore_v1';
 
     function emptyPayload() {
       return {
@@ -156,6 +220,33 @@
         events: [{ title: '', budget: 0, manager: '', desc: '' }],
         extraSections: [],
         notes: ''
+      };
+    }
+
+    function normalizePayload(raw) {
+      const src = raw && typeof raw === 'object' ? raw : {};
+      return {
+        members: Array.isArray(src.members) ? src.members.map(m => ({
+          role: String(m?.role || ''),
+          name: String(m?.name || ''),
+          duty: String(m?.duty || '')
+        })) : emptyPayload().members,
+        schedule: Array.isArray(src.schedule) ? src.schedule.map(s => ({
+          month: String(s?.month || ''),
+          title: String(s?.title || ''),
+          note: String(s?.note || '')
+        })) : emptyPayload().schedule,
+        events: Array.isArray(src.events) ? src.events.map(e => ({
+          title: String(e?.title || ''),
+          budget: Number(e?.budget) || 0,
+          manager: String(e?.manager || ''),
+          desc: String(e?.desc || '')
+        })) : emptyPayload().events,
+        extraSections: Array.isArray(src.extraSections) ? src.extraSections.map(x => ({
+          label: String(x?.label || ''),
+          content: String(x?.content || '')
+        })) : [],
+        notes: String(src.notes || '')
       };
     }
 
@@ -175,7 +266,7 @@
         DEPTS.forEach(d => {
           if (raw[d.id]) {
             base[d.id] = {
-              payload: { ...emptyPayload(), ...(raw[d.id].payload || {}) },
+              payload: normalizePayload(raw[d.id].payload),
               updatedAt: raw[d.id].updatedAt || ''
             };
           }
@@ -195,7 +286,17 @@
     }
 
     function esc(v) {
-      return String(v || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      return String(v || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function showView(name) {
+      document.getElementById('listView').classList.toggle('hidden', name !== 'list');
+      document.getElementById('editorView').classList.toggle('hidden', name !== 'editor');
+      document.getElementById('docView').classList.toggle('hidden', name !== 'doc');
     }
 
     async function fetchList() {
@@ -209,7 +310,7 @@
           const deptObj = DEPTS.find(d => d.id === item.dept_id || d.name === item.dept);
           if (deptObj && item.payload) {
             state[deptObj.id] = {
-              payload: { ...emptyPayload(), ...item.payload },
+              payload: normalizePayload(item.payload),
               updatedAt: item.updatedAt || ''
             };
           }
@@ -232,6 +333,7 @@
         const events = info.payload.events || [];
         const budget = events.reduce((s, e) => s + (Number(e.budget) || 0), 0).toLocaleString('ko-KR');
         const updated = info.updatedAt ? new Date(info.updatedAt).toLocaleString('ko-KR') : '미작성';
+
         const card = document.createElement('div');
         card.className = 'dept-card';
         card.innerHTML = `
@@ -242,7 +344,7 @@
           </div>
           <div class="row-actions">
             <button class="primary" onclick="openEditor('${d.id}')">작성/수정</button>
-            <button onclick="printDept('${d.id}')">문서 보기/인쇄</button>
+            <button onclick="openDocument([DEPTS.find(x=>x.id==='${d.id}')])">문서화</button>
           </div>
         `;
         grid.appendChild(card);
@@ -253,13 +355,10 @@
       currentId = deptId;
       const d = DEPTS.find(x => x.id === deptId);
       const info = state[deptId];
-      document.getElementById('listView').classList.add('hidden');
-      document.getElementById('editorView').classList.remove('hidden');
-      document.getElementById('editorTitle').textContent = `${d.name} 사업계획서`;
-      document.getElementById('editorMeta').textContent =
-        info.updatedAt ? `최근 수정: ${new Date(info.updatedAt).toLocaleString('ko-KR')}` : '미작성';
+      document.getElementById('editorTitle').textContent = `${d.name} 사업계획서`; document.getElementById('editorMeta').textContent = info.updatedAt ? `최근 수정: ${new Date(info.updatedAt).toLocaleString('ko-KR')}` : '미작성';
       document.getElementById('notesInput').value = info.payload.notes || '';
       renderRows();
+      showView('editor');
     };
 
     function renderRows() {
@@ -287,7 +386,7 @@
       document.getElementById('eventsBody').innerHTML = (p.events || []).map((e, i) => `
         <tr>
           <td><input value="${esc(e.title)}" oninput="state[currentId].payload.events[${i}].title=this.value" /></td>
-          <td><input type="number" value="${Number(e.budget) || 0}" oninput="state[currentId].payload.events[${i}].budget=Number(this.value)||0" /></td>
+          <td><input type="number" value="${Number(e.budget) \vert{}\vert{} 0}" oninput="state[currentId].payload.events[${i}].budget=Number(this.value)||0" /></td>
           <td><input value="${esc(e.manager)}" placeholder="담당자" oninput="state[currentId].payload.events[${i}].manager=this.value" /></td>
           <td><input value="${esc(e.desc)}" oninput="state[currentId].payload.events[${i}].desc=this.value" /></td>
           <td><button class="danger" onclick="delRow('events',${i})">삭제</button></td>
@@ -298,112 +397,4 @@
         <tr>
           <td><input value="${esc(x.label)}" placeholder="예: 특화사업" oninput="state[currentId].payload.extraSections[${i}].label=this.value" /></td>
           <td><input value="${esc(x.content)}" oninput="state[currentId].payload.extraSections[${i}].content=this.value" /></td>
-          <td><button class="danger" onclick="delRow('extraSections',${i})">삭제</button></td>
-        </tr>
-      `).join('');
-    }
-
-    window.delRow = function(key, i) {
-      state[currentId].payload[key].splice(i, 1);
-      renderRows();
-    };
-
-    function buildPrintHtml(deptList) {
-      return deptList.map(d => {
-        const p = state[d.id].payload;
-        const totalBudget = (p.events || []).reduce((s, e) => s + (Number(e.budget) || 0), 0).toLocaleString('ko-KR');
-        return `
-          <div class="print-dept">
-            <h2>경산 대명교회 — ${d.name} 사업계획서</h2>
-            <h3>1. 인원현황</h3>
-            <table><thead><tr><th>번호</th><th>직책</th><th>이름</th><th>담당업무</th></tr></thead>
-              <tbody>${(p.members || []).map((m, i) => `<tr><td>${i+1}</td><td>${esc(m.role)}</td><td>${esc(m.name)}</td><td>${esc(m.duty)}</td></tr>`).join('')}</tbody>
-            </table>
-            <h3>2. 연간 일정표</h3>
-            <table><thead><tr><th>월</th><th>행사명</th><th>비고</th></tr></thead>
-              <tbody>${(p.schedule || []).map(s => `<tr><td>${esc(s.month)}</td><td>${esc(s.title)}</td><td>${esc(s.note)}</td></tr>`).join('')}</tbody>
-            </table>
-            <h3>3. 세부 행사 (총 예산: ${totalBudget}원)</h3>
-            <table><thead><tr><th>행사명</th><th>예산(원)</th><th>담당자</th><th>목적 및 내용</th></tr></thead>
-              <tbody>${(p.events || []).map(e => `<tr><td>${esc(e.title)}</td><td>${(Number(e.budget)||0).toLocaleString('ko-KR')}</td><td>${esc(e.manager)}</td><td>${esc(e.desc)}</td></tr>`).join('')}</tbody>
-            </table>
-            <h3>4. 부서 추가 항목</h3>
-            <table><thead><tr><th>항목명</th><th>내용</th></tr></thead>
-              <tbody>${(p.extraSections || []).map(x => `<tr><td>${esc(x.label)}</td><td>${esc(x.content)}</td></tr>`).join('')}</tbody>
-            </table>
-            <h3>5. 비전/비고</h3>
-            <p>${esc(p.notes || '').replace(/\n/g, '<br/>')}</p>
-          </div>
-        `;
-      }).join('');
-    }
-
-    window.printDept = function(deptId) {
-      const d = DEPTS.find(x => x.id === deptId);
-      document.getElementById('printContainer').innerHTML = buildPrintHtml([d]);
-      window.print();
-    };
-
-    document.getElementById('btnPrintAll').onclick = () => {
-      document.getElementById('printContainer').innerHTML = buildPrintHtml(DEPTS);
-      window.print();
-    };
-    document.getElementById('btnPrintDept').onclick = () => printDept(currentId);
-
-    document.querySelectorAll('.tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        ['members', 'schedule', 'events', 'extras', 'notes'].forEach(t => {
-          document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== btn.dataset.tab);
-        });
-      });
-    });
-
-    document.getElementById('btnAddMember').onclick = () => { state[currentId].payload.members.push({ role: '', name: '', duty: '' }); renderRows(); };
-    document.getElementById('btnAddSchedule').onclick = () => { state[currentId].payload.schedule.push({ month: '', title: '', note: '' }); renderRows(); };
-    document.getElementById('btnAddEvent').onclick = () => { state[currentId].payload.events.push({ title: '', budget: 0, manager: '', desc: '' }); renderRows(); };
-    document.getElementById('btnAddExtra').onclick = () => { state[currentId].payload.extraSections.push({ label: '', content: '' }); renderRows(); };
-    document.getElementById('btnBack').onclick = () => {
-      document.getElementById('editorView').classList.add('hidden');
-      document.getElementById('listView').classList.remove('hidden');
-      renderList();
-    };
-
-    document.getElementById('btnSave').onclick = async () => {
-      const d = DEPTS.find(x => x.id === currentId);
-      state[currentId].payload.notes = document.getElementById('notesInput').value;
-      saveLocal();
-      setBadge('저장 중...', '');
-
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            dept_id: d.id,
-            dept: d.name,
-            payload: state[currentId].payload
-          })
-        });
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || '저장 실패');
-
-        state[currentId].updatedAt = data.updatedAt || new Date().toISOString();
-        saveLocal();
-        document.getElementById('editorMeta').textContent = `최근 수정: ${new Date(state[currentId].updatedAt).toLocaleString('ko-KR')}`;
-        setBadge('Sheets 연동됨', 'ok');
-        alert('Google Sheets에 저장되었습니다.');
-      } catch (err) {
-        console.error(err);
-        setBadge('저장 실패', 'err');
-        alert('저장 실패: ' + err.message);
-      }
-    };
-
-    document.getElementById('btnRefresh').onclick = fetchList;
-    renderList();
-    fetchList();
-  </script>
-</body>
-</html>
+          <td><button class="danger" onclick="delRow('extraSections
